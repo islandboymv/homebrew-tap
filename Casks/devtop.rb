@@ -5,7 +5,7 @@ cask "devtop" do
   url "https://github.com/islandboymv/devtop/releases/download/v#{version}/Devtop-#{version}.dmg"
   name "Devtop"
   desc "Process, port and dev server monitor for developers"
-  homepage "https://islandboymv.github.io/devtop/"
+  homepage "https://devtop.islandboy.xyz/"
 
   livecheck do
     url :url
