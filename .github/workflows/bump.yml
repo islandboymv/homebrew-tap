@@ -1,6 +1,6 @@
-name: Bump cask
+name: Bump cask and formula
 
-# Checks for a new Devtop release every few hours and updates the cask's version and checksum.
+# Checks for a new Devtop release every few hours and updates the cask's and the devtop-cli formula's version and checksum.
 on:
   schedule:
     - cron: '17 */6 * * *'
@@ -27,6 +27,11 @@ jobs:
           sha=$(gh release download "$tag" -R islandboymv/devtop -p "Devtop-$v.sha256" -O - | awk '/\.dmg$/ {print $1}')
           [ -n "$sha" ] || { echo "No checksum for $tag"; exit 1; }
           sed -i "s/^  version \".*\"/  version \"$v\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/devtop.rb
+          # The command-line tool on its own, from releases that include it.
+          cli=$(gh release download "$tag" -R islandboymv/devtop -p "Devtop-$v.sha256" -O - | awk '/devtop-cli-.*\.tar\.gz$/ {print $1}')
+          if [ -n "$cli" ]; then
+            sed -i "s#/download/v[^/]*/devtop-cli-[^\"]*\.tar\.gz#/download/$tag/devtop-cli-$v.tar.gz#; s/^  version \".*\"/  version \"$v\"/; s/^  sha256 \".*\"/  sha256 \"$cli\"/" Formula/devtop-cli.rb
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Devtop $v"

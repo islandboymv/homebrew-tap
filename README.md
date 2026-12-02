@@ -10,4 +10,12 @@ brew install --cask devtop
 
 This also links the `devtop` command-line tool. Devtop updates itself, so you don't need `brew upgrade`, though it works too.
 
-The cask is updated automatically when a new Devtop release is published.
+Only want the command-line tool (`devtop who 3000`, `devtop stop 3000`, `devtop free 4000`)?
+
+```sh
+brew install islandboymv/tap/devtop-cli
+```
+
+The app already includes it, so install one or the other.
+
+The cask and the formula are updated automatically when a new Devtop release is published.
