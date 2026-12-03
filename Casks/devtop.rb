@@ -1,6 +1,6 @@
 cask "devtop" do
-  version "0.5.6"
-  sha256 "a0ad0e794a07037a6958aaee38f22fc08fc5f227bf40761fe86dd4b370f36c3f"
+  version "0.5.7"
+  sha256 "cbbff515f2091612b6bf5b441ede7749bdb9c0ce3b5986cbf86f690337c96abb"
 
   url "https://github.com/islandboymv/devtop/releases/download/v#{version}/Devtop-#{version}.dmg"
   name "Devtop"
