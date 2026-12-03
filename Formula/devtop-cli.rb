@@ -1,8 +1,8 @@
 class DevtopCli < Formula
   desc "See what is on a port, stop it, and find dev servers by project (Devtop's CLI)"
   homepage "https://devtop.islandboy.xyz/"
-  url "https://github.com/islandboymv/devtop/releases/download/v0.5.7/devtop-cli-0.5.7.tar.gz"
-  sha256 "407f226b2ff4e410c5453d9166dd8ca2cf14b8eea36e39cc1f49ece889d1a2aa"
+  url "https://github.com/islandboymv/devtop/releases/download/v0.5.8/devtop-cli-0.5.8.tar.gz"
+  sha256 "9a76933307fc69c6544782a0a10b7853be34eacd0cbc59e57961b3e0210ccf55"
   license "MIT"
 
   livecheck do
