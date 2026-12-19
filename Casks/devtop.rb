@@ -4,7 +4,7 @@ cask "devtop" do
 
   url "https://github.com/islandboymv/devtop/releases/download/v#{version}/Devtop-#{version}.dmg"
   name "Devtop"
-  desc "Process, port and dev server monitor for developers"
+  desc "Run local dev projects with HTTPS domains, logs, mail and databases"
   homepage "https://devtop.islandboy.xyz/"
 
   livecheck do
@@ -29,6 +29,6 @@ cask "devtop" do
   caveats <<~EOS
     Devtop isn't notarised by Apple yet. The first time you open it, macOS will stop it:
     click Done, then System Settings › Privacy & Security › Open Anyway.
-    Devtop updates itself after that.
+    After that, Devtop offers each update and installs it when you say so.
   EOS
 end
